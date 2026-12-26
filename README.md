@@ -1,44 +1,47 @@
-# KasirKita - Praktikum 6 (QR Code)
+# KasirKita
 
-Folder ini berisi isi `lib/` yang siap pakai. Cara paling aman (semua OS):
+Aplikasi kasir (Point of Sale) berbasis **Flutter** untuk Praktikum 6 Pemrograman Mobile dengan fitur pemindaian QR Code produk dan katalog QR produk.
 
-## Langkah 1 - Buat proyek Flutter kosong
-```
-flutter create kasir_kita
-cd kasir_kita
-flutter pub add mobile_scanner qr_flutter intl
-```
+## Fitur
+- **Katalog Produk (Sumber QR)**: Menampilkan daftar produk toko (`BRG-001` s/d `BRG-004`) lengkap dengan QR Code, nama, dan harga dalam format Rupiah.
+- **Mesin Kasir (POS)**:
+  - Memindai QR Code produk menggunakan kamera (`mobile_scanner`) lengkap dengan bingkai bidik dan tombol senter.
+  - Otomatis menambah `quantity` dan menghitung ulang subtotal jika produk yang sama dipindai berulang.
+  - Menampilkan dialog **Produk Tidak Dikenal** jika kode QR tidak ada di database.
+  - Geser (*swipe*) item ke kiri untuk menghapus produk dari keranjang, dilengkapi pesan `SnackBar`.
+  - Tombol kosongkan keranjang dan dialog konfirmasi pembayaran (**Bayar Sekarang**).
 
-## Langkah 2 - Timpa folder lib
-Hapus isi `kasir_kita/lib/` bawaan, lalu salin SELURUH isi folder `lib/` dari folder ini
-(main.dart, models/, pages/) ke `kasir_kita/lib/`.
+## Package yang Digunakan
+- [`mobile_scanner`](https://pub.dev/packages/mobile_scanner) — pemindai QR Code via kamera
+- [`qr_flutter`](https://pub.dev/packages/qr_flutter) — pembuat tampilan QR Code di halaman katalog
+- [`intl`](https://pub.dev/packages/intl) — format mata uang Rupiah (`id_ID`)
 
-Hasil akhir:
-```
+## Struktur `lib/`
+```text
 lib/
   main.dart
-  models/  product_model.dart, cart_item.dart
-  pages/   catalog_page.dart, pos_page.dart, scanner_page.dart
+  models/
+    cart_item.dart
+    product_model.dart
+  pages/
+    catalog_page.dart
+    pos_page.dart
+    scanner_page.dart
 ```
 
-## Langkah 3 - Izin kamera Android
-Buka `android/app/src/main/AndroidManifest.xml`, tambahkan DI ATAS tag `<application`:
-```xml
-<uses-permission android:name="android.permission.CAMERA"/>
-```
-Kalau build error soal minSdk: buka `android/app/build.gradle(.kts)`, set `minSdk = 23`
-(atau sesuai README package mobile_scanner).
+## Cara Menjalankan
+1. Clone repository ini lalu masuk ke folder proyek:
+   ```bash
+   git clone https://github.com/andangpurwwa/P6-PemMob_2300016104_AndangPurwanto.git
+   cd P6-PemMob_2300016104_AndangPurwanto
+   ```
+2. Pasang dependensi:
+   ```bash
+   flutter pub get
+   ```
+3. Sambungkan HP Android (dengan **USB debugging** aktif) atau jalankan Android Emulator, lalu jalankan aplikasi:
+   ```bash
+   flutter run
+   ```
 
-iOS (kalau perlu): tambahkan `NSCameraUsageDescription` di `ios/Runner/Info.plist`.
-
-## Langkah 4 - Jalankan di HP asli
-Aktifkan USB debugging, sambungkan HP, lalu:
-```
-flutter pub get
-flutter run
-```
-
-## Cara pakai
-1. Menu "Lihat Katalog (Sumber QR)" -> tampilkan QR produk (di laptop/HP lain).
-2. Menu "Masuk ke Mesin Kasir" -> scan QR.
-3. Atur qty, geser untuk hapus, tekan "Bayar Sekarang".
+> **Catatan izin kamera:** Izin `android.permission.CAMERA` sudah ditambahkan di `android/app/src/main/AndroidManifest.xml`. Untuk iOS, tambahkan `NSCameraUsageDescription` pada `ios/Runner/Info.plist` jika dijalankan di perangkat iOS.
